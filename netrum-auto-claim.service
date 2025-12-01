@@ -1,0 +1,17 @@
+[Unit]
+Description=Auto-Claim NPT Token for Netrum Lite Node
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /root/netrum-lite-node/auto-claim.sh
+Restart=always
+RestartSec=5
+RestartMaxDelaySec=30
+User=root
+WorkingDirectory=/root/netrum-lite-node
+StandardOutput=append:/root/netrum-lite-node/auto-claim.log
+StandardError=append:/root/netrum-lite-node/auto-claim.log
+
+[Install]
+WantedBy=multi-user.target
